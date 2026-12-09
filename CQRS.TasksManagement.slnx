@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/SRC/" />
+  <Folder Name="/SRC/API/">
+    <Project Path="TaskManagement.API/TaskManagement.API.csproj" />
+  </Folder>
+  <Folder Name="/SRC/Core/">
+    <Project Path="TaskManagement.Application/TaskManagement.Application.csproj" />
+    <Project Path="TaskManagement.Domain/TaskManagement.Domain.csproj" />
+  </Folder>
+  <Folder Name="/SRC/Infrastructure/">
+    <Project Path="TaskManagement.Persistence/TaskManagement.Persistence.csproj" />
+  </Folder>
+</Solution>

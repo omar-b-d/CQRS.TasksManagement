@@ -4,6 +4,7 @@ using TaskManagement.Application.features.users.handler;
 using TaskManagement.Application.features.users.request;
 using TaskManagement.Application.features.users.request.command;
 using TaskManagement.Application.features.users.request.query;
+using Microsoft.AspNetCore.Authorization;
 
 
 namespace TaskManagement.API.Controllers
@@ -17,7 +18,7 @@ namespace TaskManagement.API.Controllers
         {
             _sender = sender;
         }
-
+        [AllowAnonymous]
         [HttpPost("signup")]
 
         public async Task<IActionResult> SignUp([FromBody] SignUpCommand user,CancellationToken cancellationToken)
@@ -30,16 +31,17 @@ namespace TaskManagement.API.Controllers
             return Conflict("Email is already exists");
         }
 
+        [AllowAnonymous]
         [HttpPost("Login")]
 
-        public async Task<IActionResult> Login([FromBody] LoginQuery login,CancellationToken cancellationToken)
+        public async Task<IActionResult> Login([FromBody] LoginQuery request,CancellationToken cancellationToken)
         {
-            var result = await _sender.Send(login,cancellationToken);
+            var token = await _sender.Send(request,cancellationToken);
 
-            if (result == false)
+            if (token == null)
                 return Unauthorized("Invalid email or password");
 
-            return Ok("Login successful");
+            return Ok(new { Token = token });
         }
 
     }

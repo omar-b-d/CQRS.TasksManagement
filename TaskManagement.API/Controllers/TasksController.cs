@@ -2,6 +2,7 @@
 using MediatR;
 using TaskManagement.Application.features.tasks.request.command;
 using TaskManagement.Application.features.tasks.request.Query;
+using Microsoft.AspNetCore.Authorization;
 
 
 namespace TaskManagement.API.Controllers
@@ -17,7 +18,7 @@ namespace TaskManagement.API.Controllers
         {
             _sender = sender;
         }
-
+        [Authorize(Roles = "Admin")]
         [HttpPost("AddTask")]
 
         public async Task<IActionResult> AddTask([FromBody] AddTaskCommand command,CancellationToken cancellationToken)
@@ -27,7 +28,7 @@ namespace TaskManagement.API.Controllers
             return Ok(result);
             
         }
-
+        [Authorize]
         [HttpGet("{id:int}/GetTask")]
 
         public async Task<IActionResult> GetTask ([FromRoute]int id,CancellationToken cancellationToken)
@@ -39,7 +40,7 @@ namespace TaskManagement.API.Controllers
 
             return Ok(result);
         }
-
+        [Authorize]
         [HttpGet("{id:int}/GetAllTasks")]
 
         public async Task<IActionResult> GetAllTasks([FromRoute] int id,CancellationToken cancellationToken)

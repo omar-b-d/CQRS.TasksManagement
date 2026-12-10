@@ -8,6 +8,7 @@
     <Project Path="TaskManagement.Domain/TaskManagement.Domain.csproj" />
   </Folder>
   <Folder Name="/SRC/Infrastructure/">
+    <Project Path="TaskManagement.Infrastructure/TaskManagement.Infrastructure.csproj" />
     <Project Path="TaskManagement.Persistence/TaskManagement.Persistence.csproj" />
   </Folder>
 </Solution>

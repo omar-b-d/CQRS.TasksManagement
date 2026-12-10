@@ -18,11 +18,11 @@ namespace TaskManagement.API.Controllers
             _sender = sender;
         }
 
-        [HttpPost("AddUser")]
+        [HttpPost("signup")]
 
-        public async Task<IActionResult> AddUser([FromBody] SignUpCommand user)
+        public async Task<IActionResult> SignUp([FromBody] SignUpCommand user,CancellationToken cancellationToken)
         {
-            var result = await _sender.Send(user);
+            var result = await _sender.Send(user,cancellationToken);
 
             if (result == true)
                 return Ok("User added successfully");
@@ -32,9 +32,9 @@ namespace TaskManagement.API.Controllers
 
         [HttpPost("Login")]
 
-        public async Task<IActionResult> Login([FromBody] LoginQuery login)
+        public async Task<IActionResult> Login([FromBody] LoginQuery login,CancellationToken cancellationToken)
         {
-            var result = await _sender.Send(login);
+            var result = await _sender.Send(login,cancellationToken);
 
             if (result == false)
                 return Unauthorized("Invalid email or password");

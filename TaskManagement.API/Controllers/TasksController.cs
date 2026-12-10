@@ -20,9 +20,9 @@ namespace TaskManagement.API.Controllers
 
         [HttpPost("AddTask")]
 
-        public async Task<IActionResult> AddTask([FromBody] AddTaskCommand command)
+        public async Task<IActionResult> AddTask([FromBody] AddTaskCommand command,CancellationToken cancellationToken)
         {
-            var result = await _sender.Send(command);
+            var result = await _sender.Send(command,cancellationToken);
 
             return Ok(result);
             
@@ -30,9 +30,9 @@ namespace TaskManagement.API.Controllers
 
         [HttpGet("{id:int}/GetTask")]
 
-        public async Task<IActionResult> GetTask ([FromRoute]int id)
+        public async Task<IActionResult> GetTask ([FromRoute]int id,CancellationToken cancellationToken)
         {
-            var result = await _sender.Send(new GetTaskQuery { Id = id });
+            var result = await _sender.Send(new GetTaskQuery { Id = id }, cancellationToken);
 
             if (result == null) 
                 return NotFound("Task Not found");
@@ -42,9 +42,9 @@ namespace TaskManagement.API.Controllers
 
         [HttpGet("{id:int}/GetAllTasks")]
 
-        public async Task<IActionResult> GetAllTasks([FromRoute] int id)
+        public async Task<IActionResult> GetAllTasks([FromRoute] int id,CancellationToken cancellationToken)
         {
-            var result = await _sender.Send(new GetAllTasksQuery { PageNumber = id });
+            var result = await _sender.Send(new GetAllTasksQuery { PageNumber = id }, cancellationToken);
 
             if (id <= 0)
                 return BadRequest("Page number must be greater than 0");

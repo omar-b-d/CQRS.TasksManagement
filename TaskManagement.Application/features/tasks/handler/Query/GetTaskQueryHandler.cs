@@ -9,7 +9,7 @@ using TaskManagement.Domain.Entities;
 namespace TaskManagement.Application.features.tasks.handler.Query
 {
 
-    internal class GetTaskQueryHandler :IRequestHandler<GetTaskQuery,Tasks>
+    internal class GetTaskQueryHandler :IRequestHandler<GetTaskQuery,Tasks?>
     {
         private readonly ITaskRepository _taskRepository;
         public GetTaskQueryHandler(ITaskRepository taskRepository)

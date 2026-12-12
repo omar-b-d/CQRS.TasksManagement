@@ -12,3 +12,4 @@ namespace TaskManagement.Domain.Enums
         finished
     }
 }
+

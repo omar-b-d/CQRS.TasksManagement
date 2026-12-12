@@ -4,10 +4,8 @@ using System.Text;
 
 namespace TaskManagement.Domain.DTOs
 {
-    public class AddTaskDTO
+    public class UpdateTaskTitleDTO
     {
         public string Title { get; set; } = "";
-        public string Description { get; set; } = "";
-        public int AssignedToUserId { get; set; }
     }
 }

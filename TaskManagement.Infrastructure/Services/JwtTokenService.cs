@@ -28,7 +28,8 @@ namespace TaskManagement.Infrastructure.Services
             List<Claim> claims = new List<Claim>
             {
                 new Claim("sub",user.Id.ToString()),
-                new Claim("role",user.Role.ToString())
+                new Claim("role",user.Role.ToString()),
+                new Claim("jti", Guid.NewGuid().ToString())
             };
 
             var Jwtkey = _configuration["Jwt:Key"] ?? throw new InvalidOperationException("Jwt Key is missing");

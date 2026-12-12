@@ -60,6 +60,7 @@ namespace TaskManagement.API
 
             ApplicationServicesRegistration.ConfigureApplicationService(builder.Services);
             PersistenceServicesRegistration.ConfigureDatabaseAccess(builder.Services,builder.Configuration);
+            builder.Services.AddScoped<IRevokedTokenRepository, RevokedTokenRepository>();
             builder.Services.AddScoped<ITaskRepository, TaskRepository>();
             builder.Services.AddScoped<IUserRepository, UserRepository>();
             var jwtkey = builder.Configuration["Jwt:Key"]
@@ -96,6 +97,34 @@ namespace TaskManagement.API
 
              RoleClaimType = "role",
              NameClaimType = "sub"
+         };
+
+         options.Events = new JwtBearerEvents
+         {
+             OnTokenValidated = async context =>
+             {
+                 string? jti = context.Principal?
+                     .FindFirst("jti")?.Value;
+
+                 if (string.IsNullOrEmpty(jti))
+                 {
+                     context.Fail("Token ID is missing");
+                     return;
+                 }
+
+                 var repository = context.HttpContext
+                     .RequestServices
+                     .GetRequiredService<IRevokedTokenRepository>();
+
+                 bool isRevoked = await repository.IsTokenRevokedAsync(
+                     jti,
+                     context.HttpContext.RequestAborted);
+
+                 if (isRevoked)
+                 {
+                     context.Fail("Token has been revoked");
+                 }
+             }
          };
      });
 

@@ -13,6 +13,10 @@ namespace TaskManagement.Application.Interfaces
 
         Task<Users?> GetByEmailAsync (string Email,CancellationToken cancellationToken);
 
-        
+        Task<bool> DeleteUserAsync (int id, CancellationToken cancellationToken);
+
+        Task<bool> RestoreUserAsync(int id, CancellationToken cancellationToken);
+
+
     }
 }

@@ -43,7 +43,36 @@ namespace TaskManagement.Persistence.Repositories
                 
         }
 
-        
+        public async Task<bool> DeleteUserAsync(int id, CancellationToken cancellationToken)
+        {
+            var user = await _dbContext.Users.FirstOrDefaultAsync(u => u.Id == id);
+            if (user != null)
+            {
+                user.IsDeleted = true;
+                await _dbContext.SaveChangesAsync(cancellationToken);
+                return true;
+            }
+            return false;
+        }
+
+        public async Task<bool> RestoreUserAsync(int id, CancellationToken cancellationToken)
+        {
+            var user = await _dbContext.Users.FirstOrDefaultAsync(u => u.Id == id);
+            if (user != null)
+            {
+                user.IsDeleted = false;
+                await _dbContext.SaveChangesAsync(cancellationToken);
+                return true;
+            }
+            return false;
+        }
+
+
+
+
+
+
+
 
     }
 }

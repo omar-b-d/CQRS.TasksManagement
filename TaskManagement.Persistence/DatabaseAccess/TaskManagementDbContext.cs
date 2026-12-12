@@ -15,8 +15,9 @@ namespace TaskManagement.Persistence.DatabaseAccess
 
         public DbSet<Tasks> Tasks => Set<Tasks>();
         public DbSet<Users> Users => Set<Users>();
+        public DbSet<RevokedToken> RevokedTokens { get; set; }
 
-        
+
 
     }
 }

@@ -13,6 +13,8 @@ namespace TaskManagement.Domain.Entities
         public string Email { get; set; } = "";
         public string passwordHash { get; set; } = "";
 
+        public bool IsDeleted { get; set; } = false;
+
         public UserRoleEnum Role { get; set; } = UserRoleEnum.User;
     }
 }

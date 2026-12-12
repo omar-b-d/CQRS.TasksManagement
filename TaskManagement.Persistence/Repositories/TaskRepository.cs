@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Azure.Core;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -12,29 +13,29 @@ namespace TaskManagement.Persistence.Repositories
     public class TaskRepository :ITaskRepository
     {
         private readonly TaskManagementDbContext _dbContext;
+        
+        private readonly IUserRepository _userRepository;
 
-        public TaskRepository(TaskManagementDbContext dbContext)
+        public TaskRepository(TaskManagementDbContext dbContext, IUserRepository userRepository)
         {
             _dbContext = dbContext;
+            _userRepository = userRepository;
         }
             
-        public async Task AddTaskAsync(Tasks task,CancellationToken cancellationToken)
+        public async Task<bool> AddTaskAsync(Tasks task,int UserId, CancellationToken cancellationToken)
         {
+            bool isActive = await _userRepository.IsUserActiveAsync(UserId, cancellationToken);
+
+            if (isActive == false)
+                return false;
+
             _dbContext.Tasks.Add(task);
-
             await _dbContext.SaveChangesAsync(cancellationToken);
+
+            return true;
         }
 
-       public async Task<Tasks?> GetTaskAsync(int id, CancellationToken cancellationToken)
-        {
-            var task = await _dbContext.Tasks.FirstOrDefaultAsync(t => t.Id == id && t.IsDeleted == false,cancellationToken);
-
-            
-
-            return task;
-                
-            
-        }
+       
 
         public async Task<List<Tasks>> GetAllTasksAsync(int pagenumber , int pagesize, CancellationToken cancellationToken)
         {
@@ -95,6 +96,11 @@ namespace TaskManagement.Persistence.Repositories
 
         public async Task<bool> UpdateTaskNewUserIdAsync(int taskId, int newUserId, CancellationToken cancellationToken)
         {
+            bool isActive = await _userRepository.IsUserActiveAsync(newUserId,cancellationToken);
+
+            if (isActive == false)
+                return false;
+
             var taskToUpdate = await _dbContext.Tasks.FirstOrDefaultAsync(t => t.Id == taskId && t.IsDeleted == false);
             if (taskToUpdate != null)
             {

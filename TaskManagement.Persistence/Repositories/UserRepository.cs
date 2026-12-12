@@ -37,7 +37,7 @@ namespace TaskManagement.Persistence.Repositories
 
         public async Task<Users?> GetByEmailAsync(string email, CancellationToken cancellationToken)
         {
-            var user = await _dbContext.Users.FirstOrDefaultAsync(u=> u.Email ==email, cancellationToken);
+            var user = await _dbContext.Users.FirstOrDefaultAsync(u=> u.Email ==email && u.IsDeleted == false, cancellationToken);
 
             return user;
                 
@@ -45,7 +45,7 @@ namespace TaskManagement.Persistence.Repositories
 
         public async Task<bool> DeleteUserAsync(int id, CancellationToken cancellationToken)
         {
-            var user = await _dbContext.Users.FirstOrDefaultAsync(u => u.Id == id);
+            var user = await _dbContext.Users.FirstOrDefaultAsync(u => u.Id == id && u.IsDeleted == false);
             if (user != null)
             {
                 user.IsDeleted = true;
@@ -57,7 +57,7 @@ namespace TaskManagement.Persistence.Repositories
 
         public async Task<bool> RestoreUserAsync(int id, CancellationToken cancellationToken)
         {
-            var user = await _dbContext.Users.FirstOrDefaultAsync(u => u.Id == id);
+            var user = await _dbContext.Users.FirstOrDefaultAsync(u => u.Id == id && u.IsDeleted == true);
             if (user != null)
             {
                 user.IsDeleted = false;
@@ -67,7 +67,10 @@ namespace TaskManagement.Persistence.Repositories
             return false;
         }
 
-
+        public async Task<bool> IsUserActiveAsync(int userId,CancellationToken cancellationToken)
+        {
+            return await _dbContext.Users.AnyAsync(u => u.Id == userId && u.IsDeleted == false,cancellationToken);
+        }
 
 
 

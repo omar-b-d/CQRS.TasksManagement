@@ -8,7 +8,7 @@ using TaskManagement.Domain.Entities;
 
 namespace TaskManagement.Application.features.tasks.handler.command
 {
-    public class AddTaskCommandHandler :IRequestHandler<AddTaskCommand,string>
+    public class AddTaskCommandHandler :IRequestHandler<AddTaskCommand,bool>
     {
         private readonly ITaskRepository _taskRepository;
        public AddTaskCommandHandler(ITaskRepository taskRepository)
@@ -16,7 +16,7 @@ namespace TaskManagement.Application.features.tasks.handler.command
             _taskRepository = taskRepository;
         }
 
-        public async Task<string> Handle(AddTaskCommand request , CancellationToken cancellationToken)
+        public async Task<bool> Handle(AddTaskCommand request , CancellationToken cancellationToken)
         {
              Tasks task = new Tasks { 
             
@@ -26,9 +26,12 @@ namespace TaskManagement.Application.features.tasks.handler.command
             
             };
 
-            await _taskRepository.AddTaskAsync(task,cancellationToken);
+            bool result = await _taskRepository.AddTaskAsync(task,request.AssignedToUserID, cancellationToken);
 
-            return "Task Added successfully";
+            if (result == false)
+                return false;
+
+            return true;
 
         }
 

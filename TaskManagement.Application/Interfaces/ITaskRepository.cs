@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using TaskManagement.Application.features.tasks.request.command;
 using TaskManagement.Domain.Entities;
 using TaskManagement.Domain.Enums;
 
@@ -8,10 +9,9 @@ namespace TaskManagement.Application.Interfaces
 {
     public interface ITaskRepository
     {
-       Task AddTaskAsync(Tasks task, CancellationToken cancellationToken);
+       Task<bool> AddTaskAsync(Tasks task,int UserId, CancellationToken cancellationToken);
 
-        Task<Tasks?> GetTaskAsync(int id, CancellationToken cancellationToken);
-
+        
         Task<List<Tasks>> GetAllTasksAsync(int pagenunber, int pagesize, CancellationToken cancellationToken);
 
         Task<List<Tasks>> GetAllTasksByUserIdAsync(int userId, int pagenumber, int pagesize, CancellationToken cancellationToken);

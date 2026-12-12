@@ -17,6 +17,8 @@ namespace TaskManagement.Application.Interfaces
 
         Task<bool> RestoreUserAsync(int id, CancellationToken cancellationToken);
 
+        Task<bool> IsUserActiveAsync(int userId,CancellationToken cancellationToken);  
+
 
     }
 }

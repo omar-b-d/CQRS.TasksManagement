@@ -49,6 +49,15 @@ namespace TaskManagement.API.Controllers
 
         public async Task<IActionResult> DeleteUser([FromRoute] int id, CancellationToken cancellationToken)
         {
+           var userIdValue = User.FindFirst("sub")?.Value;
+
+            if (!int.TryParse(userIdValue, out int currentUserId))
+                return Unauthorized("User not authorized");
+           
+
+            if(currentUserId == id)
+                return BadRequest("You cannot delete your own account");
+
             var result = await _sender.Send(new DeleteUserCommand { UserId = id }, cancellationToken);
             if (result == false)
                 return NotFound($"User with ID {id} not found");
@@ -61,6 +70,14 @@ namespace TaskManagement.API.Controllers
 
         public async Task<IActionResult> RestoreUser([FromRoute] int id, CancellationToken cancellationToken)
         {
+            var userIdValue = User.FindFirst("sub")?.Value;
+
+            if (!int.TryParse(userIdValue, out int currentUserId))
+                return Unauthorized("User not authorized");
+
+            if (currentUserId == id)
+                return BadRequest("You cannot restore your own account");
+
             var result = await _sender.Send(new RestoreUserCommand { UserId = id }, cancellationToken);
             if (result == false)
                 return NotFound($"User with ID {id} not found");

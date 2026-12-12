@@ -5,7 +5,7 @@ using MediatR;
 
 namespace TaskManagement.Application.features.tasks.request.command
 {
-    public class AddTaskCommand :IRequest<string>
+    public class AddTaskCommand :IRequest<bool>
     {
         public string Title { get; set; } = "";
         public string Description { get; set; } = "";

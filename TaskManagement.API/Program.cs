@@ -124,8 +124,36 @@ namespace TaskManagement.API
                  {
                      context.Fail("Token has been revoked");
                  }
+
+                 string? userIdValue = context.Principal?
+    .FindFirst("sub")?.Value;
+
+                 if (!int.TryParse(userIdValue, out int userId))
+                 {
+                     context.Fail("Invalid user ID");
+                     return;
+                 }
+
+                 var userRepository = context.HttpContext.RequestServices
+                     .GetRequiredService<IUserRepository>();
+
+                 bool isActive = await userRepository.IsUserActiveAsync(
+                     userId,
+                     context.HttpContext.RequestAborted);
+
+                 if (!isActive)
+                 {
+                     context.Fail("User account is deleted or inactive");
+                     return;
+                 }
              }
+
+
+
          };
+
+
+
      });
 
             builder.Services.AddAuthorization();

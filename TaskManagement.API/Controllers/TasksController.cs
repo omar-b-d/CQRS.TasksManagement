@@ -28,31 +28,25 @@ namespace TaskManagement.API.Controllers
         {
             var result = await _sender.Send(command,cancellationToken);
 
-            return Ok(result);
-            
+            if(result == false)
+                return NotFound("User not found");
+
+            return Ok("Task Added successfully");
+
         }
-        [Authorize]
-        [HttpGet("{id:int}/GetTask")]
-
-        public async Task<IActionResult> GetTask ([FromRoute]int id,CancellationToken cancellationToken)
-        {
-            var result = await _sender.Send(new GetTaskQuery { Id = id }, cancellationToken);
-
-            if (result == null) 
-                return NotFound("Task Not found");
-
-            return Ok(result);
-        }
+        
+                
         [Authorize(Roles = "Admin")]
         [HttpGet("{id:int}/GetAllTasks")]
 
         public async Task<IActionResult> GetAllTasks([FromRoute] int id,CancellationToken cancellationToken)
         {
-            var result = await _sender.Send(new GetAllTasksQuery { PageNumber = id }, cancellationToken);
 
             if (id <= 0)
                 return BadRequest("Page number must be greater than 0");
 
+            var result = await _sender.Send(new GetAllTasksQuery { PageNumber = id }, cancellationToken);
+                        
             return Ok(result);
 
 
@@ -61,18 +55,21 @@ namespace TaskManagement.API.Controllers
         [Authorize]
         [HttpGet("{id:int}/GetMyTasks")]
 
-        public async Task<IActionResult> GetMyTasks([FromRoute] int id , CancellationToken cancellationToken)
+        public async Task<IActionResult> GetMyTasks([FromRoute] int id, CancellationToken cancellationToken)
         {
-            var userId = int.Parse(User.FindFirst("sub")?.Value?? "0");
-            if(userId == 0)
+            var userId = int.Parse(User.FindFirst("sub")?.Value ?? "0");
+            if (userId == 0)
             {
                 return Unauthorized("User not authorized");
             }
+            if (id <= 0)
+                return BadRequest("Page number must be greater than 0");
 
             var result = await _sender.Send(new GetMyTasksQuery { UserId = userId, PageNumber = id }, cancellationToken);
 
             return Ok(result);
         }
+
 
         [Authorize(Roles = "Admin")]
         [HttpPost("{id:int}/DeleteTask")]
@@ -176,11 +173,11 @@ namespace TaskManagement.API.Controllers
             var UserId = int.Parse(User.FindFirst("sub")?.Value ?? "0");
             if (UserId == 0)
                 return Unauthorized("User not authorized");
+            if (id <= 0)
+                return BadRequest("Page number must be greater than 0");
 
             var result = await _sender.Send(new GetMyTasksByStatusQuery { UserId = UserId, PageNumber = id, Status = status }, cancellationToken);
-            if(result == null)
-                return NotFound($"No tasks found with status {status}");
-
+            
             return Ok(result);
         }
 
@@ -188,11 +185,12 @@ namespace TaskManagement.API.Controllers
         [HttpGet("{id:int}/GetAllTasksByStatus")]
         public async Task<IActionResult> GetAllTasksByStatus([FromRoute] int id, [FromQuery] StatusEnum status , CancellationToken cancellationToken)
         {
+            if (id <= 0)
+                return BadRequest("Page number must be greater than 0");
+
             var result = await _sender.Send(new GetAllTasksByStatusQuery { PagenNmber = id, status =  status }, cancellationToken);
            
-            if(result == null)
-                return NotFound($"No tasks found with status { status}");
-
+            
             return Ok(result);
         }
 
